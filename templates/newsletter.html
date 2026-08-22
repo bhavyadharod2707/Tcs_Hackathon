@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Pulse — {{ selected_field }} Briefing</title>
+    <style>
+        :root {
+            --bg-primary: #0a0f1d;
+            --bg-card: #131b2e;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --accent-cyan: #06b6d4;
+            --accent-blue: #3b82f6;
+            --accent-purple: #8b5cf6;
+            --border-color: #1e293b;
+            --card-border: rgba(255, 255, 255, 0.08);
+            --badge-bg: rgba(6, 182, 212, 0.12);
+            --badge-text: #22d3ee;
+            --trusted-badge-bg: rgba(16, 185, 129, 0.15);
+            --trusted-badge-text: #34d399;
+            --why-bg: rgba(59, 130, 246, 0.12);
+            --why-border: #3b82f6;
+            --why-text: #93c5fd;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-primary);
+            color: var(--text-main);
+            min-height: 100vh;
+            padding: 20px 16px 60px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 580px;
+            margin: 0 auto;
+        }
+
+        /* Top Nav Bar */
+        .nav-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 24px;
+            padding-bottom: 14px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .brand-link {
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--text-main);
+            font-weight: 800;
+            font-size: 1.25rem;
+            letter-spacing: -0.02em;
+        }
+
+        .pulse-dot {
+            width: 8px;
+            height: 8px;
+            background-color: #10b981;
+            border-radius: 50%;
+            box-shadow: 0 0 8px #10b981;
+        }
+
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: #1c2742;
+            color: var(--text-main);
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 600;
+            padding: 8px 14px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            transition: all 0.2s ease;
+        }
+
+        .back-btn:hover {
+            background: #253356;
+            border-color: var(--accent-cyan);
+            color: #ffffff;
+        }
+
+        /* Briefing Summary Header */
+        .briefing-meta {
+            margin-bottom: 20px;
+        }
+
+        .category-pill {
+            display: inline-block;
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            padding: 4px 12px;
+            border-radius: 9999px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 8px;
+            border: 1px solid rgba(6, 182, 212, 0.3);
+        }
+
+        .briefing-title {
+            font-size: 1.45rem;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 4px;
+        }
+
+        .briefing-sub {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        /* Inshorts-Style Vertical Stack of Cards */
+        .cards-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .news-card {
+            background: var(--bg-card);
+            border: 1px solid var(--card-border);
+            border-radius: 16px;
+            padding: 22px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            transition: transform 0.2s ease, border-color 0.2s ease;
+        }
+
+        .news-card:hover {
+            border-color: rgba(6, 182, 212, 0.35);
+            transform: translateY(-2px);
+        }
+
+        /* Top tags inside card */
+        .card-top-tags {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .source-group {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .source-tag {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: #e2e8f0;
+            background: #1c2742;
+            padding: 3px 9px;
+            border-radius: 6px;
+            border: 1px solid var(--border-color);
+        }
+
+        .trusted-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            font-size: 0.72rem;
+            font-weight: 600;
+            background: var(--trusted-badge-bg);
+            color: var(--trusted-badge-text);
+            padding: 3px 8px;
+            border-radius: 6px;
+            border: 1px solid rgba(16, 185, 129, 0.3);
+        }
+
+        .read-time-tag {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            background: #0f1629;
+            padding: 3px 8px;
+            border-radius: 6px;
+            border: 1px solid var(--border-color);
+        }
+
+        /* Headline */
+        .headline {
+            font-size: 1.15rem;
+            font-weight: 700;
+            line-height: 1.4;
+            color: #ffffff;
+            letter-spacing: -0.01em;
+        }
+
+        /* Plain-language extract */
+        .extract-body {
+            font-size: 0.92rem;
+            line-height: 1.6;
+            color: #cbd5e1;
+        }
+
+        /* Why It Matters Callout Box */
+        .why-it-matters-box {
+            background: var(--why-bg);
+            border-left: 3px solid var(--why-border);
+            padding: 12px 14px;
+            border-radius: 0 10px 10px 0;
+        }
+
+        .why-label {
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--why-text);
+            margin-bottom: 4px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .why-text {
+            font-size: 0.88rem;
+            line-height: 1.5;
+            color: #e0f2fe;
+            font-weight: 500;
+        }
+
+        /* Card Footer */
+        .card-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-top: 10px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            margin-top: 2px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .keywords-list {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        .keyword-chip {
+            font-size: 0.7rem;
+            color: var(--text-muted);
+            background: #0f1629;
+            padding: 2px 7px;
+            border-radius: 4px;
+            border: 1px solid var(--border-color);
+        }
+
+        .read-more-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            color: var(--accent-cyan);
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 600;
+            transition: all 0.2s ease;
+        }
+
+        .read-more-link:hover {
+            color: #67e8f9;
+            text-decoration: underline;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 40px 20px;
+            background: var(--bg-card);
+            border-radius: 16px;
+            border: 1px solid var(--border-color);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Top Nav -->
+        <header class="nav-header">
+            <a href="/" class="brand-link">
+                <span class="pulse-dot"></span>
+                AI Pulse
+            </a>
+            <a href="/" class="back-btn">
+                <span>←</span> Change Field
+            </a>
+        </header>
+
+        <!-- Briefing Header -->
+        <div class="briefing-meta">
+            <span class="category-pill">{{ selected_field }}</span>
+            <h1 class="briefing-title">Curated Engineering Feed</h1>
+            <p class="briefing-sub">Showing {{ articles|length }} high-impact updates ranked for your domain.</p>
+        </div>
+
+        <!-- Vertical Stack of Inshorts-Style Cards -->
+        <main class="cards-stack">
+            {% if articles %}
+                {% for article in articles %}
+                <article class="news-card">
+                    <!-- Source & Reading Time Bar -->
+                    <div class="card-top-tags">
+                        <div class="source-group">
+                            <span class="source-tag">{{ article.source }}</span>
+                            <span class="trusted-badge">✓ Trusted Source</span>
+                        </div>
+                        <span class="read-time-tag">⏱ {{ article.reading_time }}</span>
+                    </div>
+
+                    <!-- Bold Headline -->
+                    <h2 class="headline">{{ article.title }}</h2>
+
+                    <!-- 2-3 Line Extract Body -->
+                    <p class="extract-body">{{ article.extract }}</p>
+
+                    <!-- Why It Matters Highlight Box -->
+                    <div class="why-it-matters-box">
+                        <div class="why-label">
+                            <span>💡</span> Why it matters for students & engineers
+                        </div>
+                        <div class="why-text">{{ article.why_it_matters }}</div>
+                    </div>
+
+                    <!-- Card Footer: Keywords & Full Article Link -->
+                    <footer class="card-footer">
+                        <div class="keywords-list">
+                            {% for kw in article.keywords %}
+                            <span class="keyword-chip">#{{ kw }}</span>
+                            {% endfor %}
+                        </div>
+                        <a href="{{ article.url }}" target="_blank" rel="noopener noreferrer" class="read-more-link">
+                            Read full article →
+                        </a>
+                    </footer>
+                </article>
+                {% endfor %}
+            {% else %}
+                <div class="empty-state">
+                    <p>No articles found for "{{ selected_field }}".</p>
+                    <br>
+                    <a href="/" class="back-btn">Return to Field Selector</a>
+                </div>
+            {% endif %}
+        </main>
+    </div>
+</body>
+</html>

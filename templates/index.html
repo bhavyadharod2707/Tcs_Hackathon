@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Pulse — Tech Newsletter for Future Engineers</title>
+    <style>
+        :root {
+            --bg-primary: #0a0f1d;
+            --bg-card: #131b2e;
+            --bg-card-hover: #1c2742;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --accent-cyan: #06b6d4;
+            --accent-blue: #3b82f6;
+            --accent-purple: #8b5cf6;
+            --border-color: #1e293b;
+            --badge-bg: rgba(6, 182, 212, 0.12);
+            --badge-text: #22d3ee;
+            --trusted-badge: #10b981;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-primary);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 24px 16px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 520px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 28px;
+        }
+
+        .brand-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            padding: 6px 14px;
+            border-radius: 9999px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 12px;
+            border: 1px solid rgba(6, 182, 212, 0.25);
+        }
+
+        .pulse-dot {
+            width: 8px;
+            height: 8px;
+            background-color: #10b981;
+            border-radius: 50%;
+            box-shadow: 0 0 8px #10b981;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.4; transform: scale(0.85); }
+        }
+
+        h1 {
+            font-size: 2.2rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #ffffff 30%, #94a3b8 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 8px;
+            letter-spacing: -0.02em;
+        }
+
+        .subtitle {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        .form-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            padding: 24px 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+        }
+
+        .form-label {
+            display: block;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--text-main);
+            margin-bottom: 14px;
+            text-align: center;
+        }
+
+        .field-options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .field-option {
+            position: relative;
+        }
+
+        .field-option input[type="radio"] {
+            position: absolute;
+            opacity: 0;
+            cursor: pointer;
+            height: 0;
+            width: 0;
+        }
+
+        .field-btn {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 14px 18px;
+            background: #0f1629;
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            color: var(--text-main);
+            font-size: 0.95rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .field-btn:hover {
+            background: var(--bg-card-hover);
+            border-color: rgba(6, 182, 212, 0.4);
+            transform: translateY(-1px);
+        }
+
+        .field-option input[type="radio"]:checked + .field-btn {
+            background: rgba(6, 182, 212, 0.12);
+            border-color: var(--accent-cyan);
+            color: #ffffff;
+            box-shadow: 0 0 15px rgba(6, 182, 212, 0.2);
+        }
+
+        .field-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .field-icon {
+            font-size: 1.25rem;
+        }
+
+        .field-check {
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            border: 2px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s ease;
+        }
+
+        .field-option input[type="radio"]:checked + .field-btn .field-check {
+            background: var(--accent-cyan);
+            border-color: var(--accent-cyan);
+        }
+
+        .field-option input[type="radio"]:checked + .field-btn .field-check::after {
+            content: '✓';
+            font-size: 11px;
+            color: #0a0f1d;
+            font-weight: bold;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, var(--accent-cyan), var(--accent-blue));
+            border: none;
+            border-radius: 12px;
+            color: #ffffff;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 4px 14px rgba(6, 182, 212, 0.35);
+            transition: all 0.2s ease;
+            letter-spacing: 0.02em;
+        }
+
+        .submit-btn:hover {
+            opacity: 0.95;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(6, 182, 212, 0.45);
+        }
+
+        .submit-btn:active {
+            transform: translateY(0);
+        }
+
+        .footer-note {
+            margin-top: 24px;
+            text-align: center;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        .trusted-list {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 6px;
+            margin-top: 8px;
+        }
+
+        .trusted-pill {
+            background: #0f1629;
+            border: 1px solid var(--border-color);
+            padding: 3px 8px;
+            border-radius: 6px;
+            font-size: 0.72rem;
+            color: #94a3b8;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="brand-badge">
+                <span class="pulse-dot"></span>
+                AI Pulse Engine
+            </div>
+            <h1>AI Pulse</h1>
+            <p class="subtitle">Bite-sized, high-impact tech briefings curated specifically for engineering students and aspiring developers.</p>
+        </header>
+
+        <main class="form-card">
+            <form action="/newsletter" method="POST">
+                <label class="form-label">Select your primary engineering field</label>
+                
+                <div class="field-options">
+                    <label class="field-option">
+                        <input type="radio" name="field" value="AI/ML" checked>
+                        <div class="field-btn">
+                            <div class="field-info">
+                                <span class="field-icon">🤖</span>
+                                <span>AI / Machine Learning</span>
+                            </div>
+                            <div class="field-check"></div>
+                        </div>
+                    </label>
+
+                    <label class="field-option">
+                        <input type="radio" name="field" value="Web Dev">
+                        <div class="field-btn">
+                            <div class="field-info">
+                                <span class="field-icon">⚡</span>
+                                <span>Web Development</span>
+                            </div>
+                            <div class="field-check"></div>
+                        </div>
+                    </label>
+
+                    <label class="field-option">
+                        <input type="radio" name="field" value="Cybersecurity">
+                        <div class="field-btn">
+                            <div class="field-info">
+                                <span class="field-icon">🛡️</span>
+                                <span>Cybersecurity</span>
+                            </div>
+                            <div class="field-check"></div>
+                        </div>
+                    </label>
+
+                    <label class="field-option">
+                        <input type="radio" name="field" value="Data Science">
+                        <div class="field-btn">
+                            <div class="field-info">
+                                <span class="field-icon">📊</span>
+                                <span>Data Science</span>
+                            </div>
+                            <div class="field-check"></div>
+                        </div>
+                    </label>
+
+                    <label class="field-option">
+                        <input type="radio" name="field" value="General Tech">
+                        <div class="field-btn">
+                            <div class="field-info">
+                                <span class="field-icon">🌐</span>
+                                <span>General Tech & Systems</span>
+                            </div>
+                            <div class="field-check"></div>
+                        </div>
+                    </label>
+                </div>
+
+                <button type="submit" class="submit-btn">Generate My Pulse Feed →</button>
+            </form>
+        </main>
+
+        <footer class="footer-note">
+            <span>Verified updates filtered from trusted sources:</span>
+            <div class="trusted-list">
+                {% for source in trusted_sources %}
+                <span class="trusted-pill">{{ source }}</span>
+                {% endfor %}
+            </div>
+        </footer>
+    </div>
+</body>
+</html>
